@@ -1,5 +1,6 @@
 import re
 from datetime import datetime
+from io import StringIO
 from json import load as load_json
 from os import path
 
@@ -94,6 +95,34 @@ def test_reader_empty_class():
     record, error = results[2]
     assert error is None
     assert record['name'] == 'Danach'
+
+
+def test_reader_db_without_center():
+    data = StringIO('\n'.join([
+        'AC C',
+        'AN MissingCenter',
+        'AL SFC',
+        'AH 8400 ft',
+        'DB 39:36.8 N 119:46.1 W, 39:29.9 N 119:36.1 W',
+        'AC D',
+        'AN Valid',
+        'AL SFC',
+        'AH 5000 ft',
+        'DP 39:35:00 N 118:59:20 W',
+    ]))
+    results = list(Reader(data))
+
+    assert len(results) == 2
+
+    record, error = results[0]
+    assert record is None
+    assert isinstance(error, ValueError)
+    assert str(error) == 'center undefined'
+    assert error.lineno == 5
+
+    record, error = results[1]
+    assert error is None
+    assert record['name'] == 'Valid'
 
 
 def test_low_level_reader(low_level_json):

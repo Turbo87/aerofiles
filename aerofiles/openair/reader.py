@@ -250,6 +250,9 @@ class Reader:
             })
 
         elif line_type == 'DB':
+            if not state.center:
+                raise ValueError('center undefined')
+
             state.add_element({
                 "type": "arc",
                 "center": state.center,
