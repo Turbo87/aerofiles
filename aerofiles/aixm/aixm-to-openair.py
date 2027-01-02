@@ -57,8 +57,8 @@ def main():
             writer.write_record(border)
             writer.write_line("")
 
-    print(f'Converted {len(airspaces)} AIXM airspaces into {
-          len(openairs)} openair airspaces')
+    print(f'Converted {len(airspaces)} AIXM airspaces into '
+          f'{len(openairs)} openair airspaces')
 
 
 if __name__ == '__main__':

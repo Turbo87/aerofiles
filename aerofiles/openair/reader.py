@@ -1,9 +1,11 @@
 import sys
-from dateutil import parser
 import datetime
 import json
 
 from aerofiles.openair import patterns
+from aerofiles.util.timezone import TimeZoneFix
+
+UTC = TimeZoneFix(0)
 
 
 class Reader:
@@ -546,7 +548,8 @@ def parse_AA_time(s):
     if s == "NONE":
         return None
 
-    return parser.isoparse(s)
+    # Parsing '2023-12-16T12:00Z' to a UTC-datetime.
+    return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
 
 
 def split(value, separator, num, *types):

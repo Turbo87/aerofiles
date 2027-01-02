@@ -3,6 +3,13 @@ Changelog
 
 Here you can see the full list of changes between each aerofiles release.
 
+aerofiles v1.5.7, 2027-01-02
+----------------------------
+* aixm/aixm-to-openair: fix for f-strings (PEP 701) requires 3.12, so
+  AIXM still compatible with python 3.7 (all other 2.7/3.x).
+* openair/reader: removed dateutil for AA as reported in
+  https://github.com/Turbo87/aerofiles/issues/386
+
 aerofiles v1.5.6, 2026-09-23
 ----------------------------
 * aixm: extended for TimeSheet
